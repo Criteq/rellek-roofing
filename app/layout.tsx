@@ -1,0 +1,1 @@
+import './style.css'; export const metadata={title:'Rellek Roofing | Excellence Above Everything',description:'Roofing craftsmanship, repair, replacement and inspections.'}; export default function Layout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}</body></html>}
