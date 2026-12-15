@@ -10,9 +10,9 @@ const projects = [
   'Architectural Roofing',
 ];
 
-export default function ProjectGallery({ limit }: { limit?: number }) {
+export default function ProjectGallery({ limit, swipe }: { limit?: number; swipe?: boolean }) {
   return (
-    <div className="gallery">
+    <div className={swipe ? 'gallery gallery-swipe' : 'gallery'}>
       {projects.slice(0, limit ?? projects.length).map((title, i) => (
         <figure className="photo" key={title}>
           <img src={`/projects/${i + 1}.jpg`} alt={title} loading="lazy" />

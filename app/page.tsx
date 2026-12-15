@@ -127,7 +127,8 @@ export default function Home() {
             </div>
             <Link className="btn btn-outline" href="/projects">View Full Portfolio</Link>
           </div>
-          <ProjectGallery limit={6} />
+          <ProjectGallery limit={6} swipe />
+          <p className="swipe-hint">Swipe to see more →</p>
         </div>
       </section>
 

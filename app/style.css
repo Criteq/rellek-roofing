@@ -274,3 +274,39 @@ a.contact-card:hover { background: #efe9dd; }
   .mobile-bar a { padding: 18px 10px; text-align: center; font-family: var(--heading); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: 14px; background: var(--ink); color: #fff; }
   .mobile-bar a:last-child { background: var(--gold); color: var(--ink); }
 }
+
+/* Phone layout: shorter homepage */
+.swipe-hint { display: none; }
+@media (max-width: 640px) {
+  /* 1. Hero: shorter headline, form lives on the Contact page */
+  .hero h1 { font-size: 40px; margin-bottom: 18px; }
+  .hero h1 span { display: block; font-size: 20px; letter-spacing: .04em; margin-top: 10px; }
+  .hero h1 br { display: none; }
+  .hero .quote-form { display: none; }
+  .hero-inner { padding: 40px 0 48px; gap: 0; }
+  .hero-badge { margin-bottom: 16px; font-size: 13px; }
+  .hero-copy p { font-size: 16px; margin-bottom: 22px; }
+  .hero-checks { margin-top: 22px; gap: 8px 18px; font-size: 14px; }
+
+  /* 2. Services: two-column photo tiles */
+  .service-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .service-img { aspect-ratio: 1 / 1; }
+  .service-body { padding: 12px 12px 14px; border-top-width: 3px; }
+  .service-body h3 { font-size: 13.5px; margin: 0; line-height: 1.25; }
+  .service-body p, .service-body .more { display: none; }
+  .section-head { margin-bottom: 30px; }
+
+  /* 3. Process: compact numbered list */
+  .steps { gap: 0; }
+  .steps li { display: grid; grid-template-columns: 48px 1fr; column-gap: 16px; text-align: left; padding: 18px 0; box-shadow: none; background: none; border-radius: 0; border-bottom: 1px solid var(--line); }
+  .steps li:last-child { border-bottom: 0; }
+  .step-num { grid-row: span 2; width: 48px; height: 48px; font-size: 20px; margin: 0; border-width: 3px; }
+  .steps h3 { font-size: 16px; margin: 2px 0 4px; }
+  .steps p { font-size: 14.5px; }
+
+  /* 4. Project photos: swipe sideways */
+  .gallery-swipe { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -18px; padding: 0 18px 6px; scrollbar-width: none; }
+  .gallery-swipe::-webkit-scrollbar { display: none; }
+  .gallery-swipe .photo { flex: 0 0 82%; scroll-snap-align: center; }
+  .swipe-hint { display: block; font-size: 13px; margin: 12px 0 0; text-align: center; }
+}
