@@ -2,7 +2,9 @@ import Link from 'next/link';
 import ProjectGallery from './components/ProjectGallery';
 import InspectionForm from './components/InspectionForm';
 import CtaBand from './components/CtaBand';
-import { services, PHONE, PHONE_HREF, GOOGLE_URL } from './components/site';
+import { services, PHONE, PHONE_HREF, GOOGLE_URL, GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from './components/site';
+import ReviewCard from './components/ReviewCard';
+import { reviews } from './components/reviews';
 
 const steps = [
   ['Free Inspection', 'We walk your roof and document its condition, with photos you can see for yourself.'],
@@ -27,7 +29,7 @@ export default function Home() {
         </video>
         <div className="wrap hero-inner">
           <div className="hero-copy">
-            <div className="hero-badge">★★★★★ 5.0 Rated on Google</div>
+            <div className="hero-badge">★★★★★ {GOOGLE_RATING} Rated on Google · {GOOGLE_REVIEW_COUNT} Reviews</div>
             <h1>Roofing Done Right.<br /><span>Excellence Above Everything.</span></h1>
             <p>Roof replacement, repair and inspections from a team that treats every home like its own. Distinctive craftsmanship. Lasting protection.</p>
             <div className="hero-actions">
@@ -47,9 +49,9 @@ export default function Home() {
       <section className="trust-strip">
         <div className="wrap trust-grid">
           <a href={GOOGLE_URL} target="_blank" rel="noopener noreferrer" className="trust-item">
-            <strong>5.0 ★</strong><span>Google Rating</span>
+            <strong>{GOOGLE_RATING} ★</strong><span>Google Rating</span>
           </a>
-          <Link href="/reviews" className="trust-item"><strong>29</strong><span>Five-Star Reviews</span></Link>
+          <Link href="/reviews" className="trust-item"><strong>{GOOGLE_REVIEW_COUNT}</strong><span>Google Reviews</span></Link>
           <Link href="/credentials" className="trust-item"><strong>RCAT</strong><span>Credentialed</span></Link>
           <Link href="/contact" className="trust-item"><strong>$0</strong><span>Roof Inspections</span></Link>
         </div>
@@ -81,7 +83,7 @@ export default function Home() {
         <div className="wrap why-grid">
           <div className="why-media">
             <img src="/projects/7.jpg" alt="Completed Rellek roof" loading="lazy" />
-            <div className="why-stamp"><strong>5.0</strong><span>★★★★★<br />Google Rating</span></div>
+            <div className="why-stamp"><strong>{GOOGLE_RATING}</strong><span>★★★★★<br />Google Rating</span></div>
           </div>
           <div>
             <div className="eyebrow">Why Choose Rellek</div>
@@ -133,21 +135,26 @@ export default function Home() {
       </section>
 
       <section className="section reviews-band">
-        <div className="wrap reviews-grid">
-          <div>
-            <div className="eyebrow">Customer Reviews</div>
-            <h2>Trusted by Homeowners</h2>
-            <p>Our reputation is built one roof at a time. See what customers say about working with Rellek.</p>
-            <div className="hero-actions">
-              <a className="btn btn-gold" href={GOOGLE_URL} target="_blank" rel="noopener noreferrer">Read Our Google Reviews</a>
-              <Link className="btn btn-outline-light" href="/reviews">Reviews Page</Link>
+        <div className="wrap">
+          <div className="reviews-grid">
+            <div>
+              <div className="eyebrow">Customer Reviews</div>
+              <h2>Trusted by Homeowners</h2>
+              <p>Our reputation is built one roof at a time. Here’s what customers say about working with Lorie and the Rellek crew.</p>
             </div>
+            <a className="rating-card" href={GOOGLE_URL} target="_blank" rel="noopener noreferrer">
+              <div className="g-label">Google Reviews</div>
+              <div className="rating-score">{GOOGLE_RATING}</div>
+              <div className="rating-stars">★★★★★</div>
+              <span>Based on {GOOGLE_REVIEW_COUNT} Google reviews</span>
+            </a>
           </div>
-          <div className="rating-card">
-            <div className="g-label">Google Reviews</div>
-            <div className="rating-score">5.0</div>
-            <div className="rating-stars">★★★★★</div>
-            <span>Based on 29 Google reviews at latest lookup</span>
+          <div className="review-row">
+            {reviews.slice(0, 3).map((r) => <ReviewCard key={r.name} review={r} showReply={false} />)}
+          </div>
+          <div className="hero-actions review-actions">
+            <Link className="btn btn-gold" href="/reviews">Read More Reviews</Link>
+            <a className="btn btn-outline-light" href={GOOGLE_URL} target="_blank" rel="noopener noreferrer">See All on Google</a>
           </div>
         </div>
       </section>

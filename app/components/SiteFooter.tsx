@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { PHONE, PHONE_HREF, EMAIL, services } from './site';
+import { PHONE, PHONE_HREF, EMAIL, services, GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from './site';
 
 export default function SiteFooter() {
   return (
@@ -11,7 +11,7 @@ export default function SiteFooter() {
             <span><b>RELLEK</b><small>Roofing &amp; Construction</small></span>
           </Link>
           <p>Excellence above everything. Quality roofing, careful installation and straightforward communication.</p>
-          <div className="footer-rating">★★★★★ <b>5.0</b> · 29 Google reviews</div>
+          <div className="footer-rating">★★★★★ <b>{GOOGLE_RATING}</b> · {GOOGLE_REVIEW_COUNT} Google reviews</div>
         </div>
         <div>
           <h4>Services</h4>

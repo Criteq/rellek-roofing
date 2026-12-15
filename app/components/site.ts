@@ -12,3 +12,7 @@ export const services = [
   { slug: 'specialty', title: 'Specialty Roofing', image: '6.jpg', text: 'Architectural, tile and metal roofing options tailored to the property.' },
   { slug: 'maintenance', title: 'Roof Maintenance', image: '8.jpg', text: 'Proactive care to help keep your roof performing and looking its best.' },
 ];
+
+// Google rating as shown on the Google Business Profile (last checked Dec 2026).
+export const GOOGLE_RATING = '5.0';
+export const GOOGLE_REVIEW_COUNT = 34;
