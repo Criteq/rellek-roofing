@@ -1,1 +1,157 @@
-import Link from "next/link";import ProjectGallery from "./components/ProjectGallery";export default function Home(){return <main><section className="hero"><video autoPlay muted loop playsInline poster="/projects/2.jpg"><source src="/roof-video.mp4" type="video/mp4"/></video><div className="content"><div className="kicker">RELLEK ROOFING & CONSTRUCTION</div><h1>Excellence<br/>Above Everything.</h1><p>Distinctive craftsmanship. Lasting protection. Roofing built to meet a higher standard.</p><Link className="cta" href="/contact">Request an Inspection ↗</Link><Link className="secondary" href="/projects">Explore Our Work ↓</Link></div></section><section className="intro light"><div><div className="kicker">THE RELLEK STANDARD</div><h2>Craftsmanship Is<br/>Our Signature.</h2></div><div><p>Exceptional roofing starts with an uncompromising commitment to detail. From inspection to the final finishing touches, every project deserves thoughtful planning and skilled workmanship.</p><Link className="text-link" href="/about">Discover Our Story ↗</Link></div></section><section><div className="section-heading"><div><div className="kicker">OUR EXPERTISE</div><h2>Roofing, Elevated.</h2></div><Link className="text-link" href="/services">All Services ↗</Link></div><div className="grid">{["Roof Replacement","Roof Repair","Roof Inspections"].map((s,i)=><article className="tile" key={s}><small>0{i+1} / SERVICE</small><h3>{s}</h3><p>Careful attention to quality, protection and the details that make a difference.</p></article>)}</div></section><section className="light"><div className="section-heading"><div><div className="kicker">SELECTED WORK</div><h2>Built to Be Seen.</h2></div><Link className="text-link" href="/projects">View Full Portfolio ↗</Link></div><ProjectGallery limit={3}/></section><section className="reviews-feature"><div><div className="kicker">CUSTOMER CONFIDENCE</div><h2>Trusted by Homeowners.</h2><p>See the feedback behind the Rellek name.</p></div><div className="reviews-feature-stat"><div className="review-stars">★★★★★</div><strong>5.0 <small>/ 5</small></strong><span>29 Google reviews at latest lookup</span><Link className="text-link" href="/reviews">Explore Customer Reviews ↗</Link></div></section><section className="statement"><div className="kicker">YOUR ROOF. OUR STANDARD.</div><h2>Quality You Can See.<br/>Care You Can Feel.</h2><p>Learn more about our process and professional credentials.</p><Link className="cta" href="/credentials">Our Credentials ↗</Link></section><section className="light cta-section"><div><div className="kicker">START A CONVERSATION</div><h2>Let's Build Something Lasting.</h2></div><Link className="cta" href="/contact">Request an Inspection ↗</Link></section></main>}
+import Link from 'next/link';
+import ProjectGallery from './components/ProjectGallery';
+import InspectionForm from './components/InspectionForm';
+import CtaBand from './components/CtaBand';
+import { services, PHONE, PHONE_HREF, GOOGLE_URL } from './components/site';
+
+const steps = [
+  ['Free Inspection', 'We walk your roof and document its condition, with photos you can see for yourself.'],
+  ['Clear Plan & Estimate', 'You get a straightforward recommendation and estimate. No pressure, no surprises.'],
+  ['Expert Installation', 'Our crew protects your property and installs with careful attention to every detail.'],
+  ['Final Walkthrough', 'We clean up, review the finished work with you and make sure you’re completely satisfied.'],
+];
+
+const reasons = [
+  ['Craftsmanship First', 'Precision installation and quality materials on every project, big or small.'],
+  ['Straight Talk', 'Honest assessments and clear communication from inspection to final walkthrough.'],
+  ['Respect for Your Home', 'We protect your property, keep a clean site and treat your home like our own.'],
+  ['Credentialed & Accountable', 'RCAT credential documentation available for every homeowner to review.'],
+];
+
+export default function Home() {
+  return (
+    <main>
+      <section className="hero">
+        <video autoPlay muted loop playsInline poster="/projects/2.jpg">
+          <source src="/roof-video.mp4" type="video/mp4" />
+        </video>
+        <div className="wrap hero-inner">
+          <div className="hero-copy">
+            <div className="hero-badge">★★★★★ 5.0 Rated on Google</div>
+            <h1>Roofing Done Right.<br /><span>Excellence Above Everything.</span></h1>
+            <p>Roof replacement, repair and inspections from a team that treats every home like its own. Distinctive craftsmanship. Lasting protection.</p>
+            <div className="hero-actions">
+              <Link className="btn btn-gold btn-lg" href="/contact">Get a Free Inspection</Link>
+              <a className="btn btn-outline-light btn-lg" href={PHONE_HREF}>Call {PHONE}</a>
+            </div>
+            <ul className="hero-checks">
+              <li>Free roof inspections</li>
+              <li>Clear, honest estimates</li>
+              <li>RCAT credentialed</li>
+            </ul>
+          </div>
+          <InspectionForm />
+        </div>
+      </section>
+
+      <section className="trust-strip">
+        <div className="wrap trust-grid">
+          <a href={GOOGLE_URL} target="_blank" rel="noopener noreferrer" className="trust-item">
+            <strong>5.0 ★</strong><span>Google Rating</span>
+          </a>
+          <Link href="/reviews" className="trust-item"><strong>29</strong><span>Five-Star Reviews</span></Link>
+          <Link href="/credentials" className="trust-item"><strong>RCAT</strong><span>Credentialed</span></Link>
+          <Link href="/contact" className="trust-item"><strong>$0</strong><span>Roof Inspections</span></Link>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="section-head center">
+            <div className="eyebrow">Our Services</div>
+            <h2>Complete Roofing Solutions</h2>
+            <p>From a single leak to a full replacement, Rellek brings the same standard of care to every roof.</p>
+          </div>
+          <div className="service-grid">
+            {services.map((s) => (
+              <Link href="/services" className="service-card" key={s.slug}>
+                <div className="service-img"><img src={`/projects/${s.image}`} alt={s.title} loading="lazy" /></div>
+                <div className="service-body">
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                  <span className="more">Learn More →</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section dark why">
+        <div className="wrap why-grid">
+          <div className="why-media">
+            <img src="/projects/7.jpg" alt="Completed Rellek roof" loading="lazy" />
+            <div className="why-stamp"><strong>5.0</strong><span>★★★★★<br />Google Rating</span></div>
+          </div>
+          <div>
+            <div className="eyebrow">Why Choose Rellek</div>
+            <h2>The Rellek Standard</h2>
+            <p className="lead">Exceptional roofing starts with an uncompromising commitment to detail. Every project gets thoughtful planning and skilled workmanship.</p>
+            <div className="reasons">
+              {reasons.map(([t, d]) => (
+                <div className="reason" key={t}>
+                  <span className="check">✓</span>
+                  <div><h4>{t}</h4><p>{d}</p></div>
+                </div>
+              ))}
+            </div>
+            <Link href="/about" className="btn btn-gold">About Our Company</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section alt">
+        <div className="wrap">
+          <div className="section-head center">
+            <div className="eyebrow">How It Works</div>
+            <h2>A Simple, Stress-Free Process</h2>
+          </div>
+          <ol className="steps">
+            {steps.map(([t, d], i) => (
+              <li key={t}>
+                <span className="step-num">{i + 1}</span>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="section-head split">
+            <div>
+              <div className="eyebrow">Recent Projects</div>
+              <h2>See Our Work</h2>
+            </div>
+            <Link className="btn btn-outline" href="/projects">View Full Portfolio</Link>
+          </div>
+          <ProjectGallery limit={6} />
+        </div>
+      </section>
+
+      <section className="section reviews-band">
+        <div className="wrap reviews-grid">
+          <div>
+            <div className="eyebrow">Customer Reviews</div>
+            <h2>Trusted by Homeowners</h2>
+            <p>Our reputation is built one roof at a time. See what customers say about working with Rellek.</p>
+            <div className="hero-actions">
+              <a className="btn btn-gold" href={GOOGLE_URL} target="_blank" rel="noopener noreferrer">Read Our Google Reviews</a>
+              <Link className="btn btn-outline-light" href="/reviews">Reviews Page</Link>
+            </div>
+          </div>
+          <div className="rating-card">
+            <div className="g-label">Google Reviews</div>
+            <div className="rating-score">5.0</div>
+            <div className="rating-stars">★★★★★</div>
+            <span>Based on 29 Google reviews at latest lookup</span>
+          </div>
+        </div>
+      </section>
+
+      <CtaBand />
+    </main>
+  );
+}

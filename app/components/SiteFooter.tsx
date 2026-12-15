@@ -1,1 +1,40 @@
-import Link from "next/link";export default function SiteFooter(){return <footer className="site-footer"><div><Link href="/" className="logo">RELLEK</Link><p>Roofing & Construction</p></div><div><strong>Explore</strong><Link href="/about">About Us</Link><Link href="/services">Services</Link><Link href="/projects">Our Work</Link><Link href="/credentials">Credentials</Link><Link href="/reviews">Reviews</Link></div><div><strong>Contact</strong><a href="tel:+18177163482">(817) 716-3482</a><a href="mailto:info@rellekroofing.com">info@rellekroofing.com</a><Link href="/contact">Request an Inspection</Link></div><div className="copyright">© 2026 Rellek Roofing & Construction</div></footer>}
+import Link from 'next/link';
+import { PHONE, PHONE_HREF, EMAIL, services } from './site';
+
+export default function SiteFooter() {
+  return (
+    <footer className="site-footer">
+      <div className="wrap footer-grid">
+        <div className="footer-brand">
+          <Link href="/" className="brand">
+            <img src="/rellek-logo.png" alt="Rellek crest" />
+            <span><b>RELLEK</b><small>Roofing &amp; Construction</small></span>
+          </Link>
+          <p>Excellence above everything. Quality roofing, careful installation and straightforward communication.</p>
+          <div className="footer-rating">★★★★★ <b>5.0</b> · 29 Google reviews</div>
+        </div>
+        <div>
+          <h4>Services</h4>
+          {services.map((s) => <Link key={s.slug} href="/services">{s.title}</Link>)}
+        </div>
+        <div>
+          <h4>Company</h4>
+          <Link href="/about">About Us</Link>
+          <Link href="/projects">Our Work</Link>
+          <Link href="/credentials">Credentials</Link>
+          <Link href="/reviews">Reviews</Link>
+          <Link href="/contact">Contact</Link>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <a href={PHONE_HREF} className="footer-phone">{PHONE}</a>
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <span>Mon–Fri: 9 AM–5 PM</span>
+          <span>Sat: 10 AM–2 PM · Sun: Closed</span>
+          <Link href="/contact" className="btn btn-gold">Request an Inspection</Link>
+        </div>
+      </div>
+      <div className="wrap copyright">© 2026 Rellek Roofing &amp; Construction. All rights reserved.</div>
+    </footer>
+  );
+}

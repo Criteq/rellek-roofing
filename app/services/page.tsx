@@ -1,1 +1,30 @@
-import Link from "next/link";export const metadata={title:"Roofing Services | Rellek Roofing"};const services=[["Roof Replacement","Roofing systems thoughtfully selected and installed to protect your property.","2.jpg"],["Roof Repairs","Focused solutions for roof issues, damage and areas of concern.","3.jpg"],["Roof Inspections","A detailed look at roof condition, potential concerns and next steps.","1.jpg"],["Storm Damage","Assessment and roofing solutions following severe weather.","7.jpg"],["Specialty Roofing","Architectural, tile and metal roofing options tailored to the property.","6.jpg"],["Roof Maintenance","Proactive attention to help maintain roof performance and condition.","8.jpg"]];export default function Services(){return <main><section className="page-hero"><div className="kicker">WHAT WE DO</div><h1>Roofing Without<br/>Compromise.</h1><p>From inspections and repairs to complete roofing projects, Rellek brings attention to detail to every job.</p></section><section className="light"><div className="kicker">OUR SERVICES</div><h2>Solutions for Every Roof.</h2><div className="service-list">{services.map(([title,description,image],i)=><article className="service-card" key={title}><img src={`/projects/${image}`} alt={title} loading="lazy"/><div><small>0{i+1} / SERVICE</small><h3>{title}</h3><p>{description}</p><Link className="text-link" href="/contact">Discuss Your Project ↗</Link></div></article>)}</div></section></main>}
+import Link from 'next/link';
+import PageHero from '../components/PageHero';
+import CtaBand from '../components/CtaBand';
+import { services } from '../components/site';
+
+export const metadata = { title: 'Roofing Services | Rellek Roofing' };
+
+export default function Services() {
+  return (
+    <main>
+      <PageHero kicker="What We Do" title="Roofing Services" text="From inspections and repairs to complete roofing projects, Rellek brings attention to detail to every job." image="3.jpg" />
+      <section className="section">
+        <div className="wrap service-rows">
+          {services.map((s, i) => (
+            <article className={`service-row${i % 2 ? ' flip' : ''}`} key={s.slug} id={s.slug}>
+              <img src={`/projects/${s.image}`} alt={s.title} loading="lazy" />
+              <div>
+                <div className="eyebrow">0{i + 1} / Service</div>
+                <h2>{s.title}</h2>
+                <p className="lead">{s.text}</p>
+                <Link className="btn btn-gold" href="/contact">Get a Free Inspection</Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <CtaBand />
+    </main>
+  );
+}

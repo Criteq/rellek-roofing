@@ -1,1 +1,29 @@
-export const metadata={title:"Contact Rellek Roofing | Request an Inspection"};export default function Contact(){return <main><section className="page-hero"><div className="kicker">CONTACT RELLEK</div><h1>Let's Talk<br/>About Your Roof.</h1><p>Whether you need an inspection, repair or replacement, our team is ready to hear about your project.</p></section><section className="light contact-page"><div><div className="kicker">REACH OUT</div><h2>Start with a Conversation.</h2><p>Call during office hours or email us anytime to discuss your roofing needs.</p><a className="cta" href="mailto:info@rellekroofing.com?subject=Roof%20Inspection%20Request">Request an Inspection ↗</a></div><div className="contact-grid"><div className="contact-item"><small>PHONE</small><a href="tel:+18177163482">(817) 716-3482</a></div><div className="contact-item"><small>GENERAL EMAIL</small><a href="mailto:info@rellekroofing.com">info@rellekroofing.com</a></div><div className="contact-item"><small>ADDITIONAL EMAIL</small><a href="mailto:lorie@rellekroofing.com">lorie@rellekroofing.com</a></div><div className="contact-item"><small>OFFICE HOURS</small><span>Monday–Friday: 9 AM–5 PM</span><span>Saturday: 10 AM–2 PM</span><span>Sunday: Closed</span></div></div></section></main>}
+import PageHero from '../components/PageHero';
+import InspectionForm from '../components/InspectionForm';
+import { PHONE, PHONE_HREF, EMAIL } from '../components/site';
+
+export const metadata = { title: 'Contact Rellek Roofing | Request an Inspection' };
+
+export default function Contact() {
+  return (
+    <main>
+      <PageHero kicker="Contact Rellek" title="Let’s Talk About Your Roof" text="Whether you need an inspection, repair or replacement, our team is ready to hear about your project." image="1.jpg" />
+      <section className="section">
+        <div className="wrap contact-grid">
+          <div>
+            <div className="eyebrow">Reach Out</div>
+            <h2>Start with a Conversation</h2>
+            <p className="lead">Call during office hours or send a request anytime and we’ll get back to you.</p>
+            <div className="contact-cards">
+              <a className="contact-card" href={PHONE_HREF}><small>Phone</small><strong>{PHONE}</strong></a>
+              <a className="contact-card" href={`mailto:${EMAIL}`}><small>General Email</small><strong>{EMAIL}</strong></a>
+              <a className="contact-card" href="mailto:lorie@rellekroofing.com"><small>Additional Email</small><strong>lorie@rellekroofing.com</strong></a>
+              <div className="contact-card"><small>Office Hours</small><strong>Mon–Fri: 9 AM–5 PM</strong><span>Saturday: 10 AM–2 PM</span><span>Sunday: Closed</span></div>
+            </div>
+          </div>
+          <InspectionForm title="Request a Free Inspection" />
+        </div>
+      </section>
+    </main>
+  );
+}

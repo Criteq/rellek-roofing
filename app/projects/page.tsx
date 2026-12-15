@@ -1,1 +1,23 @@
-import Link from "next/link";import ProjectGallery from "../components/ProjectGallery";export const metadata={title:"Our Work | Rellek Roofing Portfolio"};export default function Projects(){return <main><section className="page-hero"><div className="kicker">OUR PORTFOLIO</div><h1>Proof in Every<br/>Detail.</h1><p>A closer look at the roofs and workmanship behind Rellek Roofing & Construction.</p></section><section className="light"><div className="kicker">FEATURED PROJECTS</div><h2>Explore Our Work.</h2><ProjectGallery/><p>Project descriptions and materials can be added as specifications are confirmed.</p></section><section className="cta-section"><div><div className="kicker">YOUR PROJECT COULD BE NEXT</div><h2>Ready for a Better Roof?</h2></div><Link className="cta" href="/contact">Request an Inspection ↗</Link></section></main>}
+import PageHero from '../components/PageHero';
+import ProjectGallery from '../components/ProjectGallery';
+import CtaBand from '../components/CtaBand';
+
+export const metadata = { title: 'Our Work | Rellek Roofing Portfolio' };
+
+export default function Projects() {
+  return (
+    <main>
+      <PageHero kicker="Our Portfolio" title="Proof in Every Detail" text="A closer look at the roofs and workmanship behind Rellek Roofing & Construction." image="9.jpg" />
+      <section className="section">
+        <div className="wrap">
+          <div className="section-head center">
+            <div className="eyebrow">Featured Projects</div>
+            <h2>Explore Our Work</h2>
+          </div>
+          <ProjectGallery />
+        </div>
+      </section>
+      <CtaBand title="Your Project Could Be Next" />
+    </main>
+  );
+}
