@@ -352,3 +352,12 @@ a.rating-card:hover { transform: translateY(-4px); }
   .review-summary-bar { padding: 22px; }
   .review-summary-bar .btn { width: 100%; }
 }
+
+/* Opening logo animation */
+.intro-overlay { display: none; }
+html.intro-playing .intro-overlay { display: flex; position: fixed; inset: 0; z-index: 1000; align-items: center; justify-content: center; background: var(--ink); transition: background-color .9s ease; pointer-events: none; }
+html.intro-playing { overflow: hidden; }
+html.intro-playing .site-header .brand img { visibility: hidden; }
+.intro-logo { width: min(260px, 55vw); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; animation: intro-in .7s cubic-bezier(.2,.8,.2,1) backwards; transition: transform .9s cubic-bezier(.65,0,.35,1), border-radius .9s; transform-origin: center; }
+.intro-overlay.intro-out { background-color: transparent; }
+@keyframes intro-in { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: scale(1); } }
