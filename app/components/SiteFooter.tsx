@@ -31,6 +31,7 @@ export default function SiteFooter() {
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           <span>Mon–Fri: 9 AM–5 PM</span>
           <span>Sat: 10 AM–2 PM · Sun: Closed</span>
+          <span className="footer-emergency">24/7 emergency assistance available</span>
           <Link href="/contact" className="btn btn-gold">Request an Inspection</Link>
         </div>
       </div>
