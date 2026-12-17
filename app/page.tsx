@@ -2,7 +2,7 @@ import Link from 'next/link';
 import ProjectGallery from './components/ProjectGallery';
 import InspectionForm from './components/InspectionForm';
 import CtaBand from './components/CtaBand';
-import { services, PHONE, PHONE_HREF, GOOGLE_URL, GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from './components/site';
+import { services, PHONE, PHONE_HREF, GOOGLE_URL, GOOGLE_RATING } from './components/site';
 import ReviewCard from './components/ReviewCard';
 import { reviews } from './components/reviews';
 
@@ -29,7 +29,7 @@ export default function Home() {
         </video>
         <div className="wrap hero-inner">
           <div className="hero-copy">
-            <div className="hero-badge">★★★★★ {GOOGLE_RATING} Rated on Google · {GOOGLE_REVIEW_COUNT} Reviews</div>
+            <div className="hero-badge">★★★★★ {GOOGLE_RATING} Rated on Google</div>
             <h1>Roofing Done Right.<br /><span>Excellence Above Everything.</span></h1>
             <p>Roof replacement, repair and inspections from a team that treats every home like its own. Distinctive craftsmanship. Lasting protection.</p>
             <div className="hero-actions">
@@ -51,7 +51,7 @@ export default function Home() {
           <a href={GOOGLE_URL} target="_blank" rel="noopener noreferrer" className="trust-item">
             <strong>{GOOGLE_RATING} ★</strong><span>Google Rating</span>
           </a>
-          <Link href="/reviews" className="trust-item"><strong>{GOOGLE_REVIEW_COUNT}</strong><span>Google Reviews</span></Link>
+          <Link href="/services" className="trust-item"><strong>Insurance</strong><span>Claim Help</span></Link>
           <Link href="/credentials" className="trust-item"><strong>RCAT</strong><span>Credentialed</span></Link>
           <Link href="/contact" className="trust-item"><strong>$0</strong><span>Roof Inspections</span></Link>
         </div>
@@ -146,7 +146,7 @@ export default function Home() {
               <div className="g-label">Google Reviews</div>
               <div className="rating-score">{GOOGLE_RATING}</div>
               <div className="rating-stars">★★★★★</div>
-              <span>Based on {GOOGLE_REVIEW_COUNT} Google reviews</span>
+              <span>Rated by our customers on Google</span>
             </a>
           </div>
           <div className="review-row">

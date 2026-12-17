@@ -312,7 +312,6 @@ a.contact-card:hover { background: #efe9dd; }
 }
 
 /* Review cards */
-.topbar-count { color: #d8d2c6; }
 .reviews-grid { margin-bottom: 44px; }
 a.rating-card { transition: transform .2s; }
 a.rating-card:hover { transform: translateY(-4px); }
@@ -343,7 +342,6 @@ a.rating-card:hover { transform: translateY(-4px); }
   .review-wall { columns: 2; }
 }
 @media (max-width: 640px) {
-  .topbar-count { display: none; }
   .review-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -18px; padding: 0 18px 6px; scrollbar-width: none; }
   .review-row::-webkit-scrollbar { display: none; }
   .review-row .review-card, .review-row .review-card:nth-child(3) { display: flex; flex: 0 0 85%; scroll-snap-align: center; }

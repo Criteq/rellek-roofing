@@ -2,7 +2,7 @@ import PageHero from '../components/PageHero';
 import CtaBand from '../components/CtaBand';
 import ReviewCard from '../components/ReviewCard';
 import { reviews } from '../components/reviews';
-import { GOOGLE_URL, GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from '../components/site';
+import { GOOGLE_URL, GOOGLE_RATING } from '../components/site';
 
 export const metadata = { title: 'Customer Reviews | Rellek Roofing' };
 
@@ -17,7 +17,7 @@ export default function Reviews() {
               <strong>{GOOGLE_RATING}</strong>
               <div>
                 <div className="rating-stars" aria-label={`${GOOGLE_RATING} out of 5 stars`}>★★★★★</div>
-                <span>{GOOGLE_REVIEW_COUNT} reviews on Google</span>
+                <span>Rated on Google</span>
               </div>
             </div>
             <a className="btn btn-gold" href={GOOGLE_URL} target="_blank" rel="noopener noreferrer">See All Reviews on Google</a>

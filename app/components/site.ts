@@ -15,4 +15,3 @@ export const services = [
 
 // Google rating as shown on the Google Business Profile (last checked Dec 2026).
 export const GOOGLE_RATING = '5.0';
-export const GOOGLE_REVIEW_COUNT = 34;

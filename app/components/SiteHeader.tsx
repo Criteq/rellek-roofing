@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { PHONE, PHONE_HREF, EMAIL, GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from './site';
+import { PHONE, PHONE_HREF, EMAIL, GOOGLE_RATING } from './site';
 
 const links = [
   ['/', 'Home'],
@@ -21,7 +21,7 @@ export default function SiteHeader() {
     <>
       <div className="topbar">
         <div className="wrap topbar-inner">
-          <span className="topbar-rating">★★★★★ <b>{GOOGLE_RATING}</b> on Google <span className="topbar-count">· {GOOGLE_REVIEW_COUNT} reviews</span></span>
+          <span className="topbar-rating">★★★★★ <b>{GOOGLE_RATING}</b> on Google</span>
           <span className="topbar-hours">Mon–Fri 9–5 · Sat 10–2</span>
           <a href={`mailto:${EMAIL}`} className="topbar-email">{EMAIL}</a>
           <a href={PHONE_HREF} className="topbar-phone">Call {PHONE}</a>
