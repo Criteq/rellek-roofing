@@ -8,6 +8,7 @@ import { reviews } from './components/reviews';
 
 const steps = [
   ['Free Inspection', 'We walk your roof and document its condition, with photos you can see for yourself.'],
+  ['Insurance Claim Help', 'Have storm or other damage? We work with you, assist with filing your insurance claim and handle your damages.'],
   ['Clear Plan & Estimate', 'You get a straightforward recommendation and estimate. No pressure, no surprises.'],
   ['Expert Installation', 'Our crew protects your property and installs with careful attention to every detail.'],
   ['Final Walkthrough', 'We clean up, review the finished work with you and make sure you’re completely satisfied.'],
