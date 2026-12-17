@@ -51,7 +51,6 @@ export default function Home() {
           <a href={GOOGLE_URL} target="_blank" rel="noopener noreferrer" className="trust-item">
             <strong>{GOOGLE_RATING} ★</strong><span>Google Rating</span>
           </a>
-          <Link href="/services" className="trust-item"><strong>Insurance</strong><span>Claim Help</span></Link>
           <Link href="/credentials" className="trust-item"><strong>RCAT</strong><span>Credentialed</span></Link>
           <Link href="/contact" className="trust-item"><strong>$0</strong><span>Roof Inspections</span></Link>
         </div>
