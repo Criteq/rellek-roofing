@@ -39,7 +39,7 @@ export default function Home() {
             <ul className="hero-checks">
               <li>Free roof inspections</li>
               <li>Clear, honest estimates</li>
-              <li>RCAT credentialed</li>
+              <li>24/7 emergency service</li>
             </ul>
           </div>
           <InspectionForm />
@@ -51,6 +51,7 @@ export default function Home() {
           <a href={GOOGLE_URL} target="_blank" rel="noopener noreferrer" className="trust-item">
             <strong>{GOOGLE_RATING} ★</strong><span>Google Rating</span>
           </a>
+          <a href={PHONE_HREF} className="trust-item"><strong>24/7</strong><span>Emergency Service</span></a>
           <Link href="/credentials" className="trust-item"><strong>RCAT</strong><span>Credentialed</span></Link>
           <Link href="/contact" className="trust-item"><strong>$0</strong><span>Roof Inspections</span></Link>
         </div>

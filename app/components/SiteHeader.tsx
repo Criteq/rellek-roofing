@@ -23,6 +23,7 @@ export default function SiteHeader() {
         <div className="wrap topbar-inner">
           <span className="topbar-rating">★★★★★ <b>{GOOGLE_RATING}</b> on Google</span>
           <span className="topbar-hours">Mon–Fri 9–5 · Sat 10–2</span>
+          <a href={PHONE_HREF} className="topbar-emergency">24/7 Emergency Service</a>
           <a href={`mailto:${EMAIL}`} className="topbar-email">{EMAIL}</a>
           <a href={PHONE_HREF} className="topbar-phone">Call {PHONE}</a>
         </div>
