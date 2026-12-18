@@ -30,7 +30,10 @@ export default function Home() {
         </video>
         <div className="wrap hero-inner">
           <div className="hero-copy">
-            <div className="hero-badge">★★★★★ {GOOGLE_RATING} Rated on Google</div>
+            <div className="hero-badges">
+              <div className="hero-badge">★★★★★ {GOOGLE_RATING} Rated on Google</div>
+              <div className="hero-badge owned">100% Women-Owned &amp; Family-Operated</div>
+            </div>
             <h1>Roofing Done Right.<br /><span>Excellence Above Everything.</span></h1>
             <p>Roof replacement, repair and inspections from a team that treats every home like its own. Distinctive craftsmanship. Lasting protection.</p>
             <div className="hero-actions">
@@ -53,12 +56,12 @@ export default function Home() {
             <strong>{GOOGLE_RATING} ★</strong><span>Google Rating</span>
           </a>
           <a href={PHONE_HREF} className="trust-item"><strong>24/7</strong><span>Emergency Service</span></a>
-          <Link href="/credentials" className="trust-item"><strong>RCAT</strong><span>Credentialed</span></Link>
+          <Link href="/about#credentials" className="trust-item"><strong>RCAT</strong><span>Credentialed</span></Link>
           <Link href="/contact" className="trust-item"><strong>$0</strong><span>Roof Inspections</span></Link>
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" id="services">
         <div className="wrap">
           <div className="section-head center">
             <div className="eyebrow">Our Services</div>
@@ -67,12 +70,12 @@ export default function Home() {
           </div>
           <div className="service-grid">
             {services.map((s) => (
-              <Link href="/services" className="service-card" key={s.slug}>
+              <Link href="/contact" className="service-card" key={s.slug}>
                 <div className="service-img"><img src={`/projects/${s.image}`} alt={s.title} loading="lazy" /></div>
                 <div className="service-body">
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
-                  <span className="more">Learn More →</span>
+                  <span className="more">Get a Free Quote →</span>
                 </div>
               </Link>
             ))}
@@ -89,6 +92,7 @@ export default function Home() {
           <div>
             <div className="eyebrow">Why Choose Rellek</div>
             <h2>The Rellek Standard</h2>
+            <div className="owned-pill">100% Women-Owned &amp; Family-Operated</div>
             <p className="lead">Exceptional roofing starts with an uncompromising commitment to detail. Every project gets thoughtful planning and skilled workmanship.</p>
             <div className="reasons">
               {reasons.map(([t, d]) => (
@@ -154,7 +158,7 @@ export default function Home() {
             {reviews.slice(0, 3).map((r) => <ReviewCard key={r.name} review={r} showReply={false} />)}
           </div>
           <div className="hero-actions review-actions">
-            <Link className="btn btn-gold" href="/reviews">Read More Reviews</Link>
+            <Link className="btn btn-gold" href="/projects#reviews">Read More Reviews</Link>
             <a className="btn btn-outline-light" href={GOOGLE_URL} target="_blank" rel="noopener noreferrer">See All on Google</a>
           </div>
         </div>

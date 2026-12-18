@@ -6,11 +6,9 @@ import { PHONE, PHONE_HREF, EMAIL, GOOGLE_RATING } from './site';
 
 const links = [
   ['/', 'Home'],
+  ['/#services', 'Services'],
   ['/about', 'About'],
-  ['/services', 'Services'],
-  ['/projects', 'Our Work'],
-  ['/credentials', 'Credentials'],
-  ['/reviews', 'Reviews'],
+  ['/projects', 'Our Work & Reviews'],
   ['/contact', 'Contact'],
 ];
 

@@ -10,19 +10,20 @@ export default function SiteFooter() {
             <img src="/rellek-logo.png" alt="Rellek crest" />
             <span><b>RELLEK</b><small>Roofing &amp; Construction</small></span>
           </Link>
+          <p className="footer-owned">100% Women-Owned &amp; Family-Operated</p>
           <p>Excellence above everything. Quality roofing, careful installation and straightforward communication.</p>
           <div className="footer-rating">★★★★★ <b>{GOOGLE_RATING}</b> on Google</div>
         </div>
         <div>
           <h4>Services</h4>
-          {services.map((s) => <Link key={s.slug} href="/services">{s.title}</Link>)}
+          {services.map((s) => <Link key={s.slug} href="/#services">{s.title}</Link>)}
         </div>
         <div>
           <h4>Company</h4>
           <Link href="/about">About Us</Link>
+          <Link href="/about#credentials">Credentials</Link>
           <Link href="/projects">Our Work</Link>
-          <Link href="/credentials">Credentials</Link>
-          <Link href="/reviews">Reviews</Link>
+          <Link href="/projects#reviews">Reviews</Link>
           <Link href="/contact">Contact</Link>
         </div>
         <div>
